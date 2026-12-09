@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sufra · An introduction</title>
+<meta name="description" content="Sufra: a game about food and hospitality of the Arab world. A short introduction.">
+<meta name="theme-color" content="#030303">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+/* Fonts, colours and type are the game's own (Sufra: src/styles.css). */
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:block}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:block}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-display:block}
+:root{
+  --ink:#030303;--text:#e8e8e8;--dim:rgba(232,232,232,.55);--faint:rgba(232,232,232,.3);--sand:#f3d9b0;
+  --serif:Newsreader,"Times New Roman",serif;--arabic:Amiri,"Geeza Pro",serif;--mono:"DM Mono",ui-monospace,monospace;
+  --display:"Instrument Serif",Newsreader,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--text);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+a{color:inherit}
+
+/* the 1920×1080 deck, scaled to the window */
+#deck{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:var(--ink);opacity:0;transition:opacity 1.2s ease}
+body.ready #deck{opacity:1}
+
+/* scenes: the game's own frames, cross-fading, with a very slow drift */
+.scene{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 14s cubic-bezier(.2,.6,.2,1)}
+.scene.on{opacity:1;transform:scale(1)}
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.7) 100%),
+             linear-gradient(90deg,rgba(3,3,3,.82) 0%,rgba(3,3,3,.55) 30%,rgba(3,3,3,0) 58%),
+             linear-gradient(0deg,rgba(3,3,3,.6) 0%,rgba(3,3,3,0) 40%)}
+
+/* the words: bottom-left, as in the game; the whole block fades together (no line-by-line) */
+.copy{position:absolute;left:160px;bottom:150px;width:820px;opacity:0;transform:translateY(14px);transition:opacity .9s ease-in-out,transform .9s ease-in-out;pointer-events:none}
+.copy.on{opacity:1;transform:none;pointer-events:auto}
+.copy p,.copy h1,.copy h2{margin:0}
+.label{display:flex;align-items:baseline;gap:18px;font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.label .ar{font-size:34px;letter-spacing:0;text-transform:none;color:var(--text)}
+.ar{font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;font-weight:400}
+.big-ar{display:block;width:max-content;max-width:100%;font-size:64px;line-height:1.6;color:var(--sand);margin:26px 0 0}
+.title{font-family:var(--serif);font-weight:300;font-size:78px;line-height:1.06;letter-spacing:-.03em;margin-top:10px!important}
+.lede{font-family:var(--display);font-style:italic;font-size:34px;line-height:1.5;color:var(--dim);margin-top:26px!important;max-width:760px}
+.lede .ar{font-style:normal;font-size:1.2em;line-height:1;color:var(--sand)}
+.phrases{margin-top:34px;display:grid;gap:10px}
+.phrases div{display:flex;align-items:baseline;gap:24px}
+.phrases .ar{font-size:44px;line-height:1.55;color:var(--text);min-width:330px;text-align:right}
+.phrases em{font-family:var(--display);font-size:28px;color:var(--dim)}
+
+/* cover */
+.copy.cover .ar.huge{font-size:190px;line-height:1.3;color:var(--sand);display:block;width:max-content;text-shadow:0 0 40px rgba(255,190,110,.18)}
+.copy.cover .title{font-size:96px;margin-top:0!important}
+
+/* the end: the game's own button, an underlined Arabic word */
+.go{display:inline-flex;align-items:baseline;gap:16px;margin-top:44px;padding-bottom:8px;border-bottom:1px solid var(--text);text-decoration:none;color:var(--sand);font-size:54px;font-family:var(--arabic);transition:color .3s,border-color .3s}
+.go:hover{color:#fff;border-color:#fff}
+.go span{font-family:var(--sans);font-size:34px}
+.url{margin-top:22px!important;font-family:var(--mono);font-size:16px;letter-spacing:.06em;color:var(--faint)}
+
+/* the rail: one numeral per slide, the current one bright with its name (as in the game) */
+#rail{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:center;gap:34px;height:60px}
+#rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;height:60px;color:var(--faint);transition:color .4s}
+#rail button:hover{color:var(--dim)}
+#rail .n{font-family:var(--arabic);font-size:30px;line-height:1}
+#rail .nm{font-family:var(--arabic);font-size:26px;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .6s ease,opacity .5s}
+#rail button.cur{color:var(--text)}
+#rail button.cur .nm{max-width:300px;opacity:1}
+#rail button.past{color:#7fd18b}
+
+/* corners: Play (the game's "Step outside" pill), and the key help */
+#play{position:absolute;top:44px;right:60px;display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;border:1px solid var(--faint);border-radius:999px;text-decoration:none;font-family:var(--display);font-style:italic;font-size:26px;color:var(--text);transition:border-color .3s,background .3s}
+#play:hover{border-color:var(--text);background:rgba(255,255,255,.06)}
+#play .ar{font-style:normal;font-size:28px;color:var(--sand)}
+#q{position:absolute;left:60px;bottom:52px;width:44px;height:44px;border-radius:50%;border:1px solid var(--faint);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--dim);cursor:pointer;transition:color .3s,border-color .3s}
+#q:hover{color:var(--text);border-color:var(--text)}
+#keys{position:absolute;left:60px;bottom:116px;padding:22px 28px;border-radius:14px;background:rgba(10,10,10,.92);border:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:16px;color:var(--dim);display:grid;grid-template-columns:auto auto;gap:8px 26px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+#keys.on{opacity:1;transform:none}
+#keys b{font-weight:400;color:var(--text)}
+body.idle #rail,body.idle #q,body.idle #play{opacity:.0;transition:opacity .8s}
+#rail,#q,#play{transition:opacity .5s}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div id="scenes"></div>
+  <div class="vignette"></div>
+
+  <!-- 1 -->
+  <section class="copy cover" data-scene="img/camp.jpg" data-n="" data-name="سفرة">
+    <p class="label">Elementary Arabic 1 · a game</p>
+    <p class="ar huge">سفرة</p>
+    <h1 class="title">Sufra</h1>
+    <p class="lede">A game about food and hospitality of the Arab world, around a fire in a desert camp at night.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="copy" data-scene="img/house.jpg" data-n="" data-name="أهلاً وسهلاً">
+    <p class="label">The idea</p>
+    <p class="ar big-ar">أهلاً وسهلاً</p>
+    <h2 class="title">Every meal begins with a welcome.</h2>
+    <p class="lede">Five steps, five homes across the desert. There is no score: you walk from camp to camp, sit down at the table, and learn what a host and a guest say.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="copy" data-scene="img/majlis.jpg" data-n="١" data-name="كُلوا، كُلوا!">
+    <p class="label"><span class="ar">١</span> Step one</p>
+    <p class="ar big-ar">كُلوا، كُلوا!</p>
+    <h2 class="title">Eat, eat! Meet the dishes.</h2>
+    <p class="lede">The majlis table is set in 3D. Pick up each dish, look closer, and say its name together: <span class="ar">الحمص</span>, <span class="ar">التبولة</span>, <span class="ar">القهوة العربية</span>.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="copy" data-scene="img/task-ui.jpg" data-n="٢" data-name="ماذا تأكل؟">
+    <p class="label"><span class="ar">٢</span> Step two</p>
+    <p class="ar big-ar">ماذا تأكل؟</p>
+    <h2 class="title">What do you eat?</h2>
+    <p class="lede">Quiet tasks test what you have just seen: what is this called, and which name goes with which dish.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="copy" data-scene="img/tent.jpg" data-n="٣" data-name="من أين؟">
+    <p class="label"><span class="ar">٣</span> Step three</p>
+    <p class="ar big-ar">من أين؟</p>
+    <h2 class="title">Where is it from?</h2>
+    <p class="lede">Countries and their food: Lebanese tabbouleh, Egyptian koshari, Emirati coffee, and how to say where a dish comes from in Arabic.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="copy" data-scene="img/court.jpg" data-n="٤" data-name="في بيتي">
+    <p class="label"><span class="ar">٤</span> Step four</p>
+    <h2 class="title">In my home.</h2>
+    <p class="lede">What the host says first, how a guest answers, why the coffee cup is filled only a third, and how to say thank you.</p>
+    <div class="phrases">
+      <div><span class="ar">أهلاً وسهلاً</span><em>Welcome</em></div>
+      <div><span class="ar">تفضّلوا</span><em>Please, come in</em></div>
+      <div><span class="ar">شكراً، سفرة دايمة</span><em>Thank you, may your table always be full</em></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="copy" data-scene="img/arab-world.jpg" data-n="٥" data-name="العالم العربي">
+    <p class="label"><span class="ar">٥</span> Step five</p>
+    <p class="ar big-ar">أهلاً وسهلاً في العالم العربي</p>
+    <h2 class="title">Welcome to the Arab world.</h2>
+    <p class="lede">An oasis, the Dubai skyline, fireworks over the dunes. Now you know the food and the welcome: enjoy them at every table you are invited to.</p>
+  </section>
+
+  <!-- 8 -->
+  <section class="copy" data-scene="img/camp.jpg" data-n="" data-name="تفضّلوا">
+    <p class="label">Sufra</p>
+    <p class="ar big-ar" style="font-size:110px;line-height:1.4">تفضّلوا</p>
+    <h2 class="title">Come in. The table is set.</h2>
+    <a class="go" href="https://sviatoslavgladyshev.github.io/tayyiba/"><span>→</span>يلا</a>
+    <p class="url">sviatoslavgladyshev.github.io/tayyiba</p>
+  </section>
+
+  <a id="play" href="https://sviatoslavgladyshev.github.io/tayyiba/"><span class="ar">سفرة</span>Play the game</a>
+  <nav id="rail" aria-label="Slides"></nav>
+  <div id="q" role="button" aria-label="Keys">?</div>
+  <div id="keys"><b>→ ←</b><span>Next / back</span><b>Click</b><span>Next</span><b>F</b><span>Fullscreen</span><b>P</b><span>Play the game</span></div>
+</div>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck'), body = document.body;
+  const slides = [...document.querySelectorAll('.copy')], N = slides.length;
+  const scenesEl = document.getElementById('scenes'), rail = document.getElementById('rail');
+  const ARN = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  let cur = -1;
+
+  // one layer per distinct frame of the game, cross-faded
+  const scenes = {};
+  slides.forEach((s) => { const u = s.dataset.scene; if (!scenes[u]) { const d = document.createElement('div'); d.className = 'scene'; d.style.backgroundImage = `url(${u})`; scenesEl.append(d); scenes[u] = d; } });
+
+  // the rail: a numeral per slide (Arabic-Indic), the current one shows its name
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="n">${ARN[(i + 1) % 10]}</span><span class="nm ar">${s.dataset.name}</span>`;
+    b.setAttribute('aria-label', `Slide ${i + 1}`);
+    b.onclick = (e) => { e.stopPropagation(); go(i); };
+    rail.append(b);
+  });
+  const marks = [...rail.children];
+
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `translate(-50%,-50%) scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+
+  function go(n) {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur) return;
+    const prev = slides[cur], next = slides[n];
+    cur = n;
+    // the words leave first, then the next ones come in (the same fade both ways)
+    if (prev) prev.classList.remove('on');
+    setTimeout(() => { if (slides[cur] === next) next.classList.add('on'); }, prev ? 650 : 0);
+    Object.values(scenes).forEach((d) => d.classList.toggle('on', d === scenes[next.dataset.scene]));
+    marks.forEach((m, i) => { m.classList.toggle('cur', i === n); m.classList.toggle('past', i < n); });
+    history.replaceState(null, '', `#${n + 1}`);
+  }
+  const step = (d) => go(cur + d);
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  const play = () => { location.href = 'https://sviatoslavgladyshev.github.io/tayyiba/'; };
+
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); step(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); step(-1); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(N - 1);
+    else if (e.key === 'f' || e.key === 'F') full();
+    else if (e.key === 'p' || e.key === 'P') play();
+    else if (e.key === '?') document.getElementById('keys').classList.toggle('on');
+  });
+  deck.addEventListener('click', (e) => {
+    if (e.target.closest('a,#rail,#q,#keys')) return;
+    const r = deck.getBoundingClientRect();
+    step(e.clientX - r.left < r.width / 4 ? -1 : 1);
+  });
+  document.getElementById('q').onclick = () => document.getElementById('keys').classList.toggle('on');
+  let tx = null;
+  addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
+
+  let idleT;
+  const wake = () => { body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => body.classList.add('idle'), 3000); };
+  addEventListener('mousemove', wake); wake();
+
+  // start once the fonts and the frames are in, so nothing pops (the game's own rule)
+  const start = Math.max(1, Math.min(N, parseInt(location.hash.slice(1), 10) || 1)) - 1;
+  const imgs = Object.keys(scenes).map((u) => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); });
+  Promise.race([Promise.all([document.fonts.ready, ...imgs]), new Promise((r) => setTimeout(r, 4000))])
+    .then(() => { body.classList.add('ready'); go(start); });
+})();
+</script>
+</body>
+</html>
