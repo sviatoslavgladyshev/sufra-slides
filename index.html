@@ -34,6 +34,8 @@ body.ready #deck{opacity:1}
 /* scenes: the game's own frames, cross-fading, with a very slow drift */
 .scene{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 14s cubic-bezier(.2,.6,.2,1)}
 .scene.on{opacity:1;transform:scale(1)}
+.scene.soft{filter:blur(10px) brightness(.55)}
+.steps-ar{direction:ltr!important;letter-spacing:.05em;color:var(--dim)!important}
 .vignette{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.7) 100%),
              linear-gradient(90deg,rgba(3,3,3,.82) 0%,rgba(3,3,3,.55) 30%,rgba(3,3,3,0) 58%),
@@ -46,7 +48,7 @@ body.ready #deck{opacity:1}
 .label{display:flex;align-items:baseline;gap:18px;font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .label .ar{font-size:34px;letter-spacing:0;text-transform:none;color:var(--text)}
 .ar{font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;font-weight:400}
-.big-ar{display:block;width:max-content;max-width:100%;font-size:64px;line-height:1.6;color:var(--sand);margin:26px 0 0}
+.big-ar{display:block;width:max-content;max-width:100%;font-size:64px;line-height:1.6;color:var(--sand);margin:38px 0 0}
 .title{font-family:var(--serif);font-weight:300;font-size:78px;line-height:1.06;letter-spacing:-.03em;margin-top:10px!important}
 .lede{font-family:var(--display);font-style:italic;font-size:34px;line-height:1.5;color:var(--dim);margin-top:26px!important;max-width:760px}
 .lede .ar{font-style:normal;font-size:1.2em;line-height:1;color:var(--sand)}
@@ -94,67 +96,45 @@ body.idle #rail,body.idle #q,body.idle #play{opacity:.0;transition:opacity .8s}
   <div class="vignette"></div>
 
   <!-- 1 -->
-  <section class="copy cover" data-scene="img/camp.jpg" data-n="" data-name="سفرة">
+  <section class="copy cover" data-scene="img/camp.jpg" data-name="سفرة">
     <p class="label">Elementary Arabic 1 · a game</p>
     <p class="ar huge">سفرة</p>
     <h1 class="title">Sufra</h1>
-    <p class="lede">A game about food and hospitality of the Arab world, around a fire in a desert camp at night.</p>
+    <p class="lede">A night in the desert. A fire, a tent, and a host who has been expecting you.</p>
   </section>
 
   <!-- 2 -->
-  <section class="copy" data-scene="img/house.jpg" data-n="" data-name="أهلاً وسهلاً">
-    <p class="label">The idea</p>
+  <section class="copy" data-scene="img/house.jpg" data-name="أهلاً وسهلاً">
+    <p class="label">At the door</p>
     <p class="ar big-ar">أهلاً وسهلاً</p>
-    <h2 class="title">Every meal begins with a welcome.</h2>
-    <p class="lede">Five steps, five homes across the desert. There is no score: you walk from camp to camp, sit down at the table, and learn what a host and a guest say.</p>
+    <h2 class="title">Every door opens with a welcome.</h2>
+    <p class="lede">But do you know what to answer?</p>
   </section>
 
   <!-- 3 -->
-  <section class="copy" data-scene="img/majlis.jpg" data-n="١" data-name="كُلوا، كُلوا!">
-    <p class="label"><span class="ar">١</span> Step one</p>
-    <p class="ar big-ar">كُلوا، كُلوا!</p>
-    <h2 class="title">Eat, eat! Meet the dishes.</h2>
-    <p class="lede">The majlis table is set in 3D. Pick up each dish, look closer, and say its name together: <span class="ar">الحمص</span>, <span class="ar">التبولة</span>, <span class="ar">القهوة العربية</span>.</p>
+  <section class="copy" data-scene="img/majlis.jpg" data-name="كُلوا، كُلوا!">
+    <p class="label">Inside</p>
+    <h2 class="title">The table is already set.</h2>
+    <p class="lede">Some dishes you know. Some you have never tasted. Every one of them has a name, a home country, and a way it is served.</p>
   </section>
 
   <!-- 4 -->
-  <section class="copy" data-scene="img/task-ui.jpg" data-n="٢" data-name="ماذا تأكل؟">
-    <p class="label"><span class="ar">٢</span> Step two</p>
-    <p class="ar big-ar">ماذا تأكل؟</p>
-    <h2 class="title">What do you eat?</h2>
-    <p class="lede">Quiet tasks test what you have just seen: what is this called, and which name goes with which dish.</p>
+  <section class="copy" data-scene="img/court.jpg" data-name="في بيتي">
+    <p class="label">A question of manners</p>
+    <h2 class="title">Why is the coffee cup only a third full?</h2>
+    <p class="lede">And what do you say when your host insists <span class="ar">كُلوا، كُلوا!</span> ? The answers are waiting inside.</p>
   </section>
 
   <!-- 5 -->
-  <section class="copy" data-scene="img/tent.jpg" data-n="٣" data-name="من أين؟">
-    <p class="label"><span class="ar">٣</span> Step three</p>
-    <p class="ar big-ar">من أين؟</p>
-    <h2 class="title">Where is it from?</h2>
-    <p class="lede">Countries and their food: Lebanese tabbouleh, Egyptian koshari, Emirati coffee, and how to say where a dish comes from in Arabic.</p>
+  <section class="copy" data-scene="img/tent.jpg" data-soft data-name="٥">
+    <p class="label">One evening</p>
+    <p class="ar big-ar steps-ar">١ · ٢ · ٣ · ٤ · ٥</p>
+    <h2 class="title">Five homes. No score. No hurry.</h2>
+    <p class="lede">Walk from camp to camp at your own pace. How the night ends, you will have to see for yourself.</p>
   </section>
 
   <!-- 6 -->
-  <section class="copy" data-scene="img/court.jpg" data-n="٤" data-name="في بيتي">
-    <p class="label"><span class="ar">٤</span> Step four</p>
-    <h2 class="title">In my home.</h2>
-    <p class="lede">What the host says first, how a guest answers, why the coffee cup is filled only a third, and how to say thank you.</p>
-    <div class="phrases">
-      <div><span class="ar">أهلاً وسهلاً</span><em>Welcome</em></div>
-      <div><span class="ar">تفضّلوا</span><em>Please, come in</em></div>
-      <div><span class="ar">شكراً، سفرة دايمة</span><em>Thank you, may your table always be full</em></div>
-    </div>
-  </section>
-
-  <!-- 7 -->
-  <section class="copy" data-scene="img/arab-world.jpg" data-n="٥" data-name="العالم العربي">
-    <p class="label"><span class="ar">٥</span> Step five</p>
-    <p class="ar big-ar">أهلاً وسهلاً في العالم العربي</p>
-    <h2 class="title">Welcome to the Arab world.</h2>
-    <p class="lede">An oasis, the Dubai skyline, fireworks over the dunes. Now you know the food and the welcome: enjoy them at every table you are invited to.</p>
-  </section>
-
-  <!-- 8 -->
-  <section class="copy" data-scene="img/camp.jpg" data-n="" data-name="تفضّلوا">
+  <section class="copy" data-scene="img/camp.jpg" data-name="تفضّلوا">
     <p class="label">Sufra</p>
     <p class="ar big-ar" style="font-size:110px;line-height:1.4">تفضّلوا</p>
     <h2 class="title">Come in. The table is set.</h2>
@@ -178,7 +158,7 @@ body.idle #rail,body.idle #q,body.idle #play{opacity:.0;transition:opacity .8s}
 
   // one layer per distinct frame of the game, cross-faded
   const scenes = {};
-  slides.forEach((s) => { const u = s.dataset.scene; if (!scenes[u]) { const d = document.createElement('div'); d.className = 'scene'; d.style.backgroundImage = `url(${u})`; scenesEl.append(d); scenes[u] = d; } });
+  slides.forEach((s) => { const u = s.dataset.scene; if (!scenes[u]) { const d = document.createElement('div'); d.className = 'scene'; d.style.backgroundImage = `url(${u})`; if (s.dataset.soft !== undefined) d.classList.add('soft'); scenesEl.append(d); scenes[u] = d; } });
 
   // the rail: a numeral per slide (Arabic-Indic), the current one shows its name
   slides.forEach((s, i) => {
