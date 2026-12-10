@@ -61,15 +61,6 @@ body.ready #deck{opacity:1}
 .reveal .name{font-family:var(--serif);font-weight:300;font-size:120px;letter-spacing:-.045em;line-height:1;margin-top:-10px!important}
 .reveal .tag{font-family:var(--display);font-style:italic;font-size:40px;color:var(--dim);margin-top:26px!important}
 
-/* numbers */
-.stats{display:grid;grid-template-columns:repeat(3,420px);margin-top:80px}
-.stat{padding:0 40px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:0}
-.stat .num{display:flex;align-items:baseline;justify-content:center;gap:26px}
-.stat .n{font-family:var(--serif);font-weight:300;font-size:200px;line-height:1;letter-spacing:-.05em}
-.stat .an{font-family:var(--arabic);font-size:92px;color:var(--sand);line-height:1}
-.stat .cap{font-family:var(--display);font-style:italic;font-size:32px;color:var(--dim);margin-top:24px!important}
-
 /* product shots: a frame of the game, lifted off the page */
 .shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#111 center/cover no-repeat;
   box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 120px rgba(0,0,0,.8),0 0 160px rgba(255,150,70,.10)}
@@ -96,19 +87,19 @@ body.ready #deck{opacity:1}
 .specs div:first-child{border-left:0}
 .specs b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;letter-spacing:-.03em;color:var(--text)}
 .specs span{font-family:var(--mono);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.go{display:inline-flex;align-items:center;gap:24px;margin-top:64px;height:96px;padding:0 54px;border-radius:999px;border:1px solid rgba(243,217,176,.5);text-decoration:none;font-family:var(--display);font-style:italic;font-size:38px;color:var(--text);background:rgba(243,217,176,.06);transition:background .3s,border-color .3s}
-.go:hover{background:rgba(243,217,176,.14);border-color:var(--sand)}
+.go{display:inline-flex;align-items:center;gap:24px;margin-top:64px;text-decoration:none;font-family:var(--display);font-style:italic;font-size:38px;color:var(--text);transition:color .3s}
+.go:hover{color:var(--sand)}
 .go .ar{font-style:normal;font-size:46px;color:var(--sand);line-height:1}
 .url{margin-top:26px!important;font-family:var(--mono);font-size:16px;letter-spacing:.08em;color:var(--faint)}
 
-/* chrome: rail of numerals (as in the game), brand, play pill */
+/* chrome: rail of numerals (as in the game), brand, play link */
 #rail{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:flex;align-items:center;gap:30px;height:56px}
 #rail button{all:unset;cursor:pointer;font-family:var(--arabic);font-size:28px;color:var(--faint);transition:color .4s}
 #rail button:hover{color:var(--dim)}
 #rail button.cur{color:var(--text)}
 #rail button.past{color:#7fd18b}
-#play{position:absolute;top:44px;right:60px;display:flex;align-items:center;gap:14px;height:50px;padding:0 24px;border:1px solid var(--faint);border-radius:999px;text-decoration:none;font-family:var(--display);font-style:italic;font-size:25px;transition:border-color .3s,background .3s,opacity .6s}
-#play:hover{border-color:var(--text);background:rgba(255,255,255,.06)}
+#play{position:absolute;top:44px;right:60px;display:flex;align-items:center;gap:14px;height:50px;text-decoration:none;font-family:var(--display);font-style:italic;font-size:25px;transition:color .3s,opacity .6s}
+#play:hover{color:var(--sand)}
 #play .ar{font-style:normal;font-size:27px;color:var(--sand)}
 #brand{position:absolute;top:52px;left:60px;display:flex;align-items:baseline;gap:14px;font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 #brand .ar{font-size:28px;letter-spacing:0;color:var(--text)}
@@ -138,16 +129,7 @@ body.idle #rail,body.idle #play{opacity:0}
     <p class="tag">Food and hospitality of the Arab world. A game.</p>
   </section>
 
-  <!-- 4 · numbers -->
-  <section class="slide center">
-    <div class="stats">
-      <div class="stat"><div class="num"><span class="n">5</span><span class="an">٥</span></div><p class="cap">homes across the desert</p></div>
-      <div class="stat"><div class="num"><span class="n">12</span><span class="an">١٢</span></div><p class="cap">dishes, built in 3D</p></div>
-      <div class="stat"><div class="num"><span class="n">0</span><span class="an">٠</span></div><p class="cap">points. Just discovery.</p></div>
-    </div>
-  </section>
-
-  <!-- 5 · feature: 3D -->
+  <!-- 4 · feature: 3D -->
   <section class="slide split">
     <div>
       <h2 class="h" style="margin-top:0!important">Sit down at the table.</h2>
@@ -156,7 +138,7 @@ body.idle #rail,body.idle #play{opacity:0}
     <div class="shot" style="background-image:url(img/majlis.jpg)"></div>
   </section>
 
-  <!-- 6 · feature: Arabic first -->
+  <!-- 5 · feature: Arabic first -->
   <section class="slide center">
     <h2 class="h" style="max-width:1300px">Every word is one you already met in class.</h2>
     <div class="words">
@@ -165,7 +147,7 @@ body.idle #rail,body.idle #play{opacity:0}
     <p class="lede">English stays a quiet gloss. Press <span style="font-family:var(--mono);font-style:normal;font-size:.8em;color:var(--text)">E</span> and it’s gone.</p>
   </section>
 
-  <!-- 7 · feature: manners -->
+  <!-- 6 · feature: manners -->
   <section class="slide split">
     <div>
       <h2 class="h" style="margin-top:0!important">Why is the coffee cup only a third full?</h2>
@@ -174,13 +156,13 @@ body.idle #rail,body.idle #play{opacity:0}
     <div class="shot" style="background-image:url(img/court.jpg)"></div>
   </section>
 
-  <!-- 8 · one more thing -->
+  <!-- 7 · one more thing -->
   <section class="slide center">
     <div class="sparks" id="sparks"></div>
     <h2 class="statement">The night has an ending.<br><em>We’re not going to spoil it.</em></h2>
   </section>
 
-  <!-- 9 · available now -->
+  <!-- 8 · available now -->
   <section class="slide center" data-scene="img/camp.jpg" data-soft>
     <h2 class="statement">Your table is ready.</h2>
     <a class="go" href="https://sviatoslavgladyshev.github.io/tayyiba/"><span class="ar">تفضّلوا</span>Play Sufra →</a>
